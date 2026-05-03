@@ -168,27 +168,27 @@
         <Ww>
           <count>3</count>
           <WinNumber>1</WinNumber>
-          <ItemText>rpm</ItemText>
+          <ItemText>In_SP</ItemText>
         </Ww>
         <Ww>
           <count>4</count>
           <WinNumber>1</WinNumber>
-          <ItemText>current</ItemText>
+          <ItemText>In_modeSP</ItemText>
         </Ww>
         <Ww>
           <count>5</count>
           <WinNumber>1</WinNumber>
-          <ItemText>a,0x0A</ItemText>
+          <ItemText>modeController,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>6</count>
           <WinNumber>1</WinNumber>
-          <ItemText>INA240_offset,0x0A</ItemText>
+          <ItemText>In1_str</ItemText>
         </Ww>
         <Ww>
           <count>7</count>
           <WinNumber>1</WinNumber>
-          <ItemText>In1_SP</ItemText>
+          <ItemText>u_str</ItemText>
         </Ww>
       </WatchWindow1>
       <Tracepoint>

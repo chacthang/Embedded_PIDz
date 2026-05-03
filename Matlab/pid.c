@@ -3,11 +3,11 @@
  *
  * Real-Time Workshop code generated for Simulink model pid.
  *
- * Model version                        : 1.67
+ * Model version                        : 1.74
  * Real-Time Workshop file version      : 7.4  (R2009b)  29-Jun-2009
- * Real-Time Workshop file generated on : Mon Apr 20 04:11:08 2026
+ * Real-Time Workshop file generated on : Sun May 03 11:56:30 2026
  * TLC version                          : 7.4 (Jul 14 2009)
- * C/C++ source code generated on       : Mon Apr 20 04:11:08 2026
+ * C/C++ source code generated on       : Sun May 03 11:56:31 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: 32-bit Generic
@@ -20,7 +20,11 @@
 
 /* Exported block signals */
 real_T In2;                            /* '<Root>/In2' */
-real_T In1_SP;                         /* '<Root>/Pulse Generator' */
+real_T In_Kp;                          /* '<Root>/In_Kp' */
+real_T In_Ki;                          /* '<Root>/In_Ki' */
+real_T In_Kd;                          /* '<Root>/In_Kd' */
+real_T In_SP;                          /* '<Root>/In1' */
+real_T In_modeSP;                      /* '<Root>/In3' */
 real_T Out1;                           /* '<Root>/Saturation' */
 
 /* Block states (auto storage) */
@@ -33,12 +37,13 @@ RT_MODEL_pid *pid_M = &pid_M_;
 /* Model step function */
 void pid_step(void)
 {
-  real_T rtb_Add;
+  real_T rtb_PulseGenerator;
   real_T rtb_Sum;
   real_T rtb_FilterCoefficient;
 
   /* DiscretePulseGenerator: '<Root>/Pulse Generator' */
-  In1_SP = ((real_T)pid_DWork.clockTickCounter < pid_P.PulseGenerator_Duty) &&
+  rtb_PulseGenerator = ((real_T)pid_DWork.clockTickCounter <
+                        pid_P.PulseGenerator_Duty) &&
     (pid_DWork.clockTickCounter >= 0) ? pid_P.PulseGenerator_Amp : 0.0;
   if ((real_T)pid_DWork.clockTickCounter >= pid_P.PulseGenerator_Period - 1.0) {
     pid_DWork.clockTickCounter = 0;
@@ -46,37 +51,51 @@ void pid_step(void)
     pid_DWork.clockTickCounter = pid_DWork.clockTickCounter + 1;
   }
 
+  /* Switch: '<Root>/Switch' incorporates:
+   *  Inport: '<Root>/In1'
+   *  Inport: '<Root>/In3'
+   *  Product: '<Root>/Product3'
+   */
+  if (In_modeSP > pid_P.Switch_Threshold) {
+    rtb_PulseGenerator *= In_SP;
+  } else {
+    rtb_PulseGenerator = In_SP;
+  }
+
   /* Sum: '<Root>/Add' incorporates:
    *  Inport: '<Root>/In2'
    */
-  rtb_Add = In1_SP - In2;
+  rtb_PulseGenerator -= In2;
 
-  /* Gain: '<S1>/Filter Coefficient' incorporates:
-   *  DiscreteIntegrator: '<S1>/Filter'
-   *  Gain: '<S1>/Derivative Gain'
-   *  Sum: '<S1>/SumD'
+  /* Gain: '<Root>/Filter Coefficient' incorporates:
+   *  DiscreteIntegrator: '<Root>/Filter'
+   *  Inport: '<Root>/In_Kd'
+   *  Product: '<Root>/Product2'
+   *  Sum: '<Root>/SumD'
    */
-  rtb_FilterCoefficient = (pid_P.DerivativeGain_Gain * rtb_Add -
-    pid_DWork.Filter_DSTATE) * pid_P.FilterCoefficient_Gain;
+  rtb_FilterCoefficient = (In_Kd * rtb_PulseGenerator - pid_DWork.Filter_DSTATE)
+    * pid_P.FilterCoefficient_Gain;
 
-  /* Sum: '<S1>/Sum' incorporates:
-   *  DiscreteIntegrator: '<S1>/Integrator'
-   *  Gain: '<S1>/Proportional Gain'
+  /* Sum: '<Root>/Sum' incorporates:
+   *  DiscreteIntegrator: '<Root>/Integrator'
+   *  Inport: '<Root>/In_Kp'
+   *  Product: '<Root>/Product'
    */
-  rtb_Sum = (pid_P.ProportionalGain_Gain * rtb_Add + pid_DWork.Integrator_DSTATE)
-    + rtb_FilterCoefficient;
+  rtb_Sum = (In_Kp * rtb_PulseGenerator + pid_DWork.Integrator_DSTATE) +
+    rtb_FilterCoefficient;
 
   /* Saturate: '<Root>/Saturation' */
   Out1 = rt_SATURATE(rtb_Sum, pid_P.Saturation_LowerSat,
                      pid_P.Saturation_UpperSat);
 
-  /* Update for DiscreteIntegrator: '<S1>/Integrator' incorporates:
-   *  Gain: '<S1>/Integral Gain'
+  /* Update for DiscreteIntegrator: '<Root>/Integrator' incorporates:
+   *  Product: '<Root>/Product1'
+   *  Update for Inport: '<Root>/In_Ki'
    */
-  pid_DWork.Integrator_DSTATE = pid_P.IntegralGain_Gain * rtb_Add *
+  pid_DWork.Integrator_DSTATE = In_Ki * rtb_PulseGenerator *
     pid_P.Integrator_gainval + pid_DWork.Integrator_DSTATE;
 
-  /* Update for DiscreteIntegrator: '<S1>/Filter' */
+  /* Update for DiscreteIntegrator: '<Root>/Filter' */
   pid_DWork.Filter_DSTATE = pid_P.Filter_gainval * rtb_FilterCoefficient +
     pid_DWork.Filter_DSTATE;
 }
@@ -92,7 +111,6 @@ void pid_initialize(void)
   /* block I/O */
 
   /* exported global signals */
-  In1_SP = 0.0;
   Out1 = 0.0;
 
   /* states (dwork) */
@@ -101,14 +119,19 @@ void pid_initialize(void)
 
   /* external inputs */
   In2 = 0.0;
+  In_Kp = 0.0;
+  In_Ki = 0.0;
+  In_Kd = 0.0;
+  In_SP = 0.0;
+  In_modeSP = 0.0;
 
   /* Start for DiscretePulseGenerator: '<Root>/Pulse Generator' */
   pid_DWork.clockTickCounter = 0;
 
-  /* InitializeConditions for DiscreteIntegrator: '<S1>/Integrator' */
+  /* InitializeConditions for DiscreteIntegrator: '<Root>/Integrator' */
   pid_DWork.Integrator_DSTATE = pid_P.Integrator_IC;
 
-  /* InitializeConditions for DiscreteIntegrator: '<S1>/Filter' */
+  /* InitializeConditions for DiscreteIntegrator: '<Root>/Filter' */
   pid_DWork.Filter_DSTATE = pid_P.Filter_IC;
 }
 

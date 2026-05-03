@@ -22,6 +22,7 @@
 #include "pid.h"                       /* Model's header file */
 #include "rtwtypes.h"                  /* MathWorks types */
 
+
 #define PULSE_PER_REV 11
 #define ratio 168
 #define numSamples 100
@@ -60,7 +61,7 @@ void rt_OneStep(void)
   /* Set model inputs here */
 
   /* Step the model */
-  pid_step();
+	pid_step();
 
   /* Get model outputs here */
 
@@ -78,6 +79,7 @@ void rt_OneStep(void)
  * Attaching rt_OneStep to a real-time clock is target specific.  This example
  * illustates how you do this relative to initializing the model.
  */
+int16_t modeController = 0;
 int16_t udk, i;
 int32_t enc_cnt, enc_cnt_pre = 0;
 int32_t dp;
@@ -110,17 +112,21 @@ int_T main(void)
    */
 	INA240_offset = calib_INA240();
   //PWM0_Set_Duty(1000);
-	
+	In_Kp = 0.6;
+	In_Ki = 0;
+	In_Kd = 0;
+	In_SP = 900;
+	In_modeSP = 0;
+	modeController = 1;
   while(1){			  
 		if(tick_flag) { 
 			tick_flag = 0;
-			
+
 			In2 = (double)ENC0_GetPos()/(PULSE_PER_REV*ratio*4.0) *360.0;
 //			//In2 = 5;
 			rt_OneStep();
 			Out1 = Out1*1000/12;
-			
-			udk = (int)Out1;
+			udk = (int)Out1;		
 			PWM0_Set_Duty(udk);
 			
 //			analogSum = 0;

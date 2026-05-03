@@ -3,11 +3,11 @@
  *
  * Real-Time Workshop code generated for Simulink model pid.
  *
- * Model version                        : 1.67
+ * Model version                        : 1.74
  * Real-Time Workshop file version      : 7.4  (R2009b)  29-Jun-2009
- * Real-Time Workshop file generated on : Mon Apr 20 04:11:08 2026
+ * Real-Time Workshop file generated on : Sun May 03 11:56:30 2026
  * TLC version                          : 7.4 (Jul 14 2009)
- * C/C++ source code generated on       : Mon Apr 20 04:11:08 2026
+ * C/C++ source code generated on       : Sun May 03 11:56:31 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: 32-bit Generic
@@ -20,7 +20,7 @@
 
 /* Block parameters (auto storage) */
 Parameters_pid pid_P = {
-  900.0,                               /* Expression: 900
+  1.0,                                 /* Expression: 1
                                         * Referenced by: '<Root>/Pulse Generator'
                                         */
   500.0,                               /* Computed Parameter: PulseGenerator_Period
@@ -32,35 +32,29 @@ Parameters_pid pid_P = {
   0.0,                                 /* Expression: 0
                                         * Referenced by: '<Root>/Pulse Generator'
                                         */
-  0.6,                                 /* Expression: P
-                                        * Referenced by: '<S1>/Proportional Gain'
+  0.0,                                 /* Expression: 0
+                                        * Referenced by: '<Root>/Switch'
                                         */
   0.02,                                /* Computed Parameter: Integrator_gainval
-                                        * Referenced by: '<S1>/Integrator'
+                                        * Referenced by: '<Root>/Integrator'
                                         */
-  0.0,                                 /* Expression: InitialConditionForIntegrator
-                                        * Referenced by: '<S1>/Integrator'
-                                        */
-  0.0,                                 /* Expression: D
-                                        * Referenced by: '<S1>/Derivative Gain'
+  0.0,                                 /* Expression: 0
+                                        * Referenced by: '<Root>/Integrator'
                                         */
   0.02,                                /* Computed Parameter: Filter_gainval
-                                        * Referenced by: '<S1>/Filter'
+                                        * Referenced by: '<Root>/Filter'
                                         */
-  0.0,                                 /* Expression: InitialConditionForFilter
-                                        * Referenced by: '<S1>/Filter'
+  0.0,                                 /* Expression: 0
+                                        * Referenced by: '<Root>/Filter'
                                         */
-  100.0,                               /* Expression: N
-                                        * Referenced by: '<S1>/Filter Coefficient'
+  100.0,                               /* Expression: 100
+                                        * Referenced by: '<Root>/Filter Coefficient'
                                         */
   12.0,                                /* Expression: 12
                                         * Referenced by: '<Root>/Saturation'
                                         */
-  -12.0,                               /* Expression: -12
+  -12.0                                /* Expression: -12
                                         * Referenced by: '<Root>/Saturation'
-                                        */
-  0.0                                  /* Expression: I
-                                        * Referenced by: '<S1>/Integral Gain'
                                         */
 };
 

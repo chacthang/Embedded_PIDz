@@ -3,11 +3,11 @@
  *
  * Real-Time Workshop code generated for Simulink model pid.
  *
- * Model version                        : 1.67
+ * Model version                        : 1.74
  * Real-Time Workshop file version      : 7.4  (R2009b)  29-Jun-2009
- * Real-Time Workshop file generated on : Mon Apr 20 04:11:08 2026
+ * Real-Time Workshop file generated on : Sun May 03 11:56:30 2026
  * TLC version                          : 7.4 (Jul 14 2009)
- * C/C++ source code generated on       : Mon Apr 20 04:11:08 2026
+ * C/C++ source code generated on       : Sun May 03 11:56:31 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: 32-bit Generic
@@ -38,14 +38,14 @@
 
 /* Block states (auto storage) for system '<Root>' */
 typedef struct {
-  real_T Integrator_DSTATE;            /* '<S1>/Integrator' */
-  real_T Filter_DSTATE;                /* '<S1>/Filter' */
+  real_T Integrator_DSTATE;            /* '<Root>/Integrator' */
+  real_T Filter_DSTATE;                /* '<Root>/Filter' */
   int32_T clockTickCounter;            /* '<Root>/Pulse Generator' */
 } D_Work_pid;
 
 /* Parameters (auto storage) */
 struct Parameters_pid_ {
-  real_T PulseGenerator_Amp;           /* Expression: 900
+  real_T PulseGenerator_Amp;           /* Expression: 1
                                         * Referenced by: '<Root>/Pulse Generator'
                                         */
   real_T PulseGenerator_Period;        /* Computed Parameter: PulseGenerator_Period
@@ -57,35 +57,29 @@ struct Parameters_pid_ {
   real_T PulseGenerator_PhaseDelay;    /* Expression: 0
                                         * Referenced by: '<Root>/Pulse Generator'
                                         */
-  real_T ProportionalGain_Gain;        /* Expression: P
-                                        * Referenced by: '<S1>/Proportional Gain'
+  real_T Switch_Threshold;             /* Expression: 0
+                                        * Referenced by: '<Root>/Switch'
                                         */
   real_T Integrator_gainval;           /* Computed Parameter: Integrator_gainval
-                                        * Referenced by: '<S1>/Integrator'
+                                        * Referenced by: '<Root>/Integrator'
                                         */
-  real_T Integrator_IC;                /* Expression: InitialConditionForIntegrator
-                                        * Referenced by: '<S1>/Integrator'
-                                        */
-  real_T DerivativeGain_Gain;          /* Expression: D
-                                        * Referenced by: '<S1>/Derivative Gain'
+  real_T Integrator_IC;                /* Expression: 0
+                                        * Referenced by: '<Root>/Integrator'
                                         */
   real_T Filter_gainval;               /* Computed Parameter: Filter_gainval
-                                        * Referenced by: '<S1>/Filter'
+                                        * Referenced by: '<Root>/Filter'
                                         */
-  real_T Filter_IC;                    /* Expression: InitialConditionForFilter
-                                        * Referenced by: '<S1>/Filter'
+  real_T Filter_IC;                    /* Expression: 0
+                                        * Referenced by: '<Root>/Filter'
                                         */
-  real_T FilterCoefficient_Gain;       /* Expression: N
-                                        * Referenced by: '<S1>/Filter Coefficient'
+  real_T FilterCoefficient_Gain;       /* Expression: 100
+                                        * Referenced by: '<Root>/Filter Coefficient'
                                         */
   real_T Saturation_UpperSat;          /* Expression: 12
                                         * Referenced by: '<Root>/Saturation'
                                         */
   real_T Saturation_LowerSat;          /* Expression: -12
                                         * Referenced by: '<Root>/Saturation'
-                                        */
-  real_T IntegralGain_Gain;            /* Expression: I
-                                        * Referenced by: '<S1>/Integral Gain'
                                         */
 };
 
@@ -109,7 +103,11 @@ extern D_Work_pid pid_DWork;
  *
  */
 extern real_T In2;                     /* '<Root>/In2' */
-extern real_T In1_SP;                  /* '<Root>/Pulse Generator' */
+extern real_T In_Kp;                   /* '<Root>/In_Kp' */
+extern real_T In_Ki;                   /* '<Root>/In_Ki' */
+extern real_T In_Kd;                   /* '<Root>/In_Kd' */
+extern real_T In_SP;                   /* '<Root>/In1' */
+extern real_T In_modeSP;               /* '<Root>/In3' */
 extern real_T Out1;                    /* '<Root>/Saturation' */
 
 /* Model entry point functions */
@@ -135,7 +133,6 @@ extern RT_MODEL_pid *pid_M;
  * Here is the system hierarchy for this model
  *
  * '<Root>' : pid
- * '<S1>'   : pid/Discrete PID  Controller
  */
 #endif                                 /* RTW_HEADER_pid_h_ */
 
