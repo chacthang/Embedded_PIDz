@@ -1,13 +1,13 @@
 /*
  * File: ert_main.c
  *
- * Real-Time Workshop code generated for Simulink model pid.
+ * Real-Time Workshop code generated for Simulink model str.
  *
- * Model version                        : 1.74
+ * Model version                        : 1.97
  * Real-Time Workshop file version      : 7.4  (R2009b)  29-Jun-2009
- * Real-Time Workshop file generated on : Sun May 03 11:56:30 2026
+ * Real-Time Workshop file generated on : Sun May 03 14:34:08 2026
  * TLC version                          : 7.4 (Jul 14 2009)
- * C/C++ source code generated on       : Sun May 03 11:56:31 2026
+ * C/C++ source code generated on       : Sun May 03 14:34:08 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: 32-bit Generic
@@ -16,7 +16,7 @@
  */
 
 #include <stdio.h>                     /* This ert_main.c example uses printf/fflush */
-#include "pid.h"                       /* Model's header file */
+#include "str.h"                       /* Model's header file */
 #include "rtwtypes.h"                  /* MathWorks types */
 
 static boolean_T OverrunFlag = 0;
@@ -38,7 +38,7 @@ void rt_OneStep(void)
 
   /* Check for overrun */
   if (OverrunFlag++) {
-    rtmSetErrorStatus(pid_M, "Overrun");
+    rtmSetErrorStatus(str_M, "Overrun");
     return;
   }
 
@@ -47,7 +47,7 @@ void rt_OneStep(void)
   /* Set model inputs here */
 
   /* Step the model */
-  pid_step();
+  str_step();
 
   /* Get model outputs here */
 
@@ -68,10 +68,10 @@ void rt_OneStep(void)
 int_T main(int_T argc, const char_T *argv[])
 {
   /* Initialize model */
-  pid_initialize();
+  str_initialize();
 
   /* Attach rt_OneStep to a timer or interrupt service routine with
-   * period 0.02 seconds (the model's base sample time) here.  The
+   * period 0.05 seconds (the model's base sample time) here.  The
    * call syntax for rt_OneStep is
    *
    *  rt_OneStep();
@@ -80,14 +80,14 @@ int_T main(int_T argc, const char_T *argv[])
          "Generated ERT main won't simulate model step behavior. "
          "To change this behavior select the 'MAT-file logging' option.\n");
   fflush((NULL));
-  while (rtmGetErrorStatus(pid_M) == (NULL)) {
+  while (rtmGetErrorStatus(str_M) == (NULL)) {
     /*  Perform other application tasks here */
   }
 
   /* Disable rt_OneStep() here */
 
   /* Terminate model */
-  pid_terminate();
+  str_terminate();
   return 0;
 }
 

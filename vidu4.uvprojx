@@ -337,7 +337,7 @@
               <MiscControls></MiscControls>
               <Define>USE_STDPERIPH_DRIVER, STM32F40_41xxx, HSE_VALUE=8000000</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Matlab;..\ES_Exam6;.\STM32F4xx_StdPeriph_Driver\inc</IncludePath>
+              <IncludePath>..\ES_Exam6;.\STM32F4xx_StdPeriph_Driver\inc;.\Matlab</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -460,6 +460,16 @@
               <FileName>pid_data.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Matlab\pid_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>str.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Matlab\str.c</FilePath>
+            </File>
+            <File>
+              <FileName>str_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Matlab\str_data.c</FilePath>
             </File>
           </Files>
         </Group>

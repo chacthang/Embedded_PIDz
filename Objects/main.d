@@ -37,10 +37,12 @@
 .\objects\main.o: .\STM32F4xx_StdPeriph_Driver\inc\stm32f4xx_fsmc.h
 .\objects\main.o: system_timetick.h
 .\objects\main.o: driver.h
-.\objects\main.o: .\Matlab\pid.h
+.\objects\main.o: .\Matlab\str.h
 .\objects\main.o: D:\ok\app\micro\mdk\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\main.o: D:\ok\app\micro\mdk\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
 .\objects\main.o: .\Matlab\rtwtypes.h
 .\objects\main.o: D:\ok\app\micro\mdk\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
 .\objects\main.o: .\Matlab\rt_SATURATE.h
+.\objects\main.o: .\Matlab\str_types.h
+.\objects\main.o: .\Matlab\pid.h
 .\objects\main.o: .\Matlab\pid_types.h

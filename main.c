@@ -19,6 +19,7 @@
 #include "system_timetick.h"
 #include "driver.h"
 
+#include "str.h"
 #include "pid.h"                       /* Model's header file */
 #include "rtwtypes.h"                  /* MathWorks types */
 
@@ -44,15 +45,20 @@ static boolean_T OverrunFlag = 0;
  */
 /* Define User Function */
 float calib_INA240();
+int8_t modeController = 0;    
+int8_t prevmodeController = 0;
 /*************/
 
-void rt_OneStep(void)
+void rt_OneStep(int8_t mode)
 {
   /* Disable interrupts here */
 
   /* Check for overrun */
   if (OverrunFlag++) {
-    rtmSetErrorStatus(pid_M, "Overrun");
+    if(mode==0)
+        rtmSetErrorStatus(pid_M, "Overrun");
+    else
+        rtmSetErrorStatus(str_M, "Overrun");
     return;
   }
 
@@ -61,8 +67,18 @@ void rt_OneStep(void)
   /* Set model inputs here */
 
   /* Step the model */
+			if(modeController != prevmodeController)
+		{
+			if(modeController == 1)
+			{
+					str_initialize();
+			}
+			prevmodeController = modeController;
+		}		
+	if(mode==0)
 	pid_step();
-
+	else
+	str_step();
   /* Get model outputs here */
 
   /* Indicate task complete */
@@ -79,7 +95,7 @@ void rt_OneStep(void)
  * Attaching rt_OneStep to a real-time clock is target specific.  This example
  * illustates how you do this relative to initializing the model.
  */
-int16_t modeController = 0;
+
 int16_t udk, i;
 int32_t enc_cnt, enc_cnt_pre = 0;
 int32_t dp;
@@ -91,9 +107,7 @@ float INA240ValueAvg;
 float voltage, shuntVoltage;
 float INA240_offset;
 int_T main(void)
-{
-	
-	
+{	
 	/* Enable SysTick at 20ms interrupt */
   SysTick_Config(SystemCoreClock/50);
   
@@ -104,29 +118,50 @@ int_T main(void)
 
 	ADC_SoftwareStartConv(ADC1);
   /* Initialize model */
-  pid_initialize();
-
+if(modeController == 0)
+    pid_initialize();
+else
+    str_initialize();
   /* Attach rt_OneStep to a timer or interrupt service routine with
    * period 0.005 seconds (the model's base sample time) here.  The
    * call syntax for rt_OneStep is
    */
 	INA240_offset = calib_INA240();
   //PWM0_Set_Duty(1000);
-	In_Kp = 0.6;
-	In_Ki = 0;
-	In_Kd = 0;
-	In_SP = 900;
-	In_modeSP = 0;
-	modeController = 1;
+// receive from C#
+	In_Kp = 0.6; //PID
+	In_Ki = 0; 	//PID
+	In_Kd = 0;	//PID
+	In_modeSP = 0; //PID setpoint: Square or Step
+	In_SP = 900;		// PID setpoint value
+
+	InSTR_modeSP = 0; //STR setpoint: Square or Step
+  InSTR_SP = 360; 	// STR setpoint value
+	
+	modeController = 0; // Controller mode
+	prevmodeController = modeController;
+
   while(1){			  
 		if(tick_flag) { 
-			tick_flag = 0;
-
-			In2 = (double)ENC0_GetPos()/(PULSE_PER_REV*ratio*4.0) *360.0;
-//			//In2 = 5;
-			rt_OneStep();
-			Out1 = Out1*1000/12;
-			udk = (int)Out1;		
+			tick_flag = 0;	
+// Send to c#
+			if(modeController==0) // PID controller
+			{
+				In2 = (double)ENC0_GetPos()/(PULSE_PER_REV*ratio*4.0) *360.0; //PID Encoder value	
+				rt_OneStep(0);		
+				Out1 = Out1*1000/12;				
+				udk = (int)Out1; 	//PID udk value
+				
+			}		
+			else 									// STR controller
+			{
+				In1_str = (double)ENC0_GetPos()/(PULSE_PER_REV*ratio*4.0) *360.0; //STR Encoder value	
+				rt_OneStep(1);
+				u_str = u_str*1000/12; 	
+				udk = (int)u_str;		//STR udk value
+			}
+//**********************************************//	
+			send_to_c#(enc_cnt, udk)
 			PWM0_Set_Duty(udk);
 			
 //			analogSum = 0;
@@ -167,7 +202,7 @@ float calib_INA240(){
 		return offset = offset/numSamples;
 }
 float speed_measure() {
-			delay_01ms(10000);
+		delay_01ms(10000);
 		enc_cnt = (int32_t)TIM1->CNT;
 		
 		dp = enc_cnt - enc_cnt_pre;

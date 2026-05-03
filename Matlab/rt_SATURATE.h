@@ -1,13 +1,13 @@
 /*
  * File: rt_SATURATE.h
  *
- * Real-Time Workshop code generated for Simulink model pid.
+ * Real-Time Workshop code generated for Simulink model str.
  *
- * Model version                        : 1.74
+ * Model version                        : 1.97
  * Real-Time Workshop file version      : 7.4  (R2009b)  29-Jun-2009
- * Real-Time Workshop file generated on : Sun May 03 11:56:30 2026
+ * Real-Time Workshop file generated on : Sun May 03 14:34:08 2026
  * TLC version                          : 7.4 (Jul 14 2009)
- * C/C++ source code generated on       : Sun May 03 11:56:31 2026
+ * C/C++ source code generated on       : Sun May 03 14:34:08 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: 32-bit Generic
