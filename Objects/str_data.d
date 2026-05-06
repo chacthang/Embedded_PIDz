@@ -1,9 +1,9 @@
 .\objects\str_data.o: Matlab\str_data.c
 .\objects\str_data.o: Matlab\str.h
-.\objects\str_data.o: D:\ok\app\micro\mdk\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\str_data.o: D:\ok\app\micro\mdk\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\str_data.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\str_data.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
 .\objects\str_data.o: Matlab\rtwtypes.h
-.\objects\str_data.o: D:\ok\app\micro\mdk\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\objects\str_data.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
 .\objects\str_data.o: Matlab\rt_SATURATE.h
 .\objects\str_data.o: Matlab\str_types.h
 .\objects\str_data.o: Matlab\str_private.h

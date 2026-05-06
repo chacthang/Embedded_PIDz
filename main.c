@@ -22,7 +22,7 @@
 #include "str.h"
 #include "pid.h"                       /* Model's header file */
 #include "rtwtypes.h"                  /* MathWorks types */
-
+#include <stdio.h>
 
 #define PULSE_PER_REV 11
 #define ratio 168
@@ -31,6 +31,8 @@
 #define shuntResistorValue 0.1
 #define referenceVoltage 3.3
 static boolean_T OverrunFlag = 0;
+extern real_T Out_PulsePID;
+extern real_T Out_PulseSTR;
 
 /*
  * Associating rt_OneStep with a real-time clock or interrupt service routine
@@ -106,6 +108,7 @@ float analogSum;
 float INA240ValueAvg;
 float voltage, shuntVoltage;
 float INA240_offset;
+void uart_send_dma(char *str);
 int_T main(void)
 {	
 	/* Enable SysTick at 20ms interrupt */
@@ -144,6 +147,15 @@ else
   while(1){			  
 		if(tick_flag) { 
 			tick_flag = 0;	
+			char buffer[200];
+
+
+
+if (DMA_GetFlagStatus(DMA1_Stream4, DMA_FLAG_TCIF4))
+{
+    DMA_ClearFlag(DMA1_Stream4, DMA_FLAG_TCIF4);
+}
+			
 // Send to c#
 			if(modeController==0) // PID controller
 			{
@@ -160,8 +172,11 @@ else
 				u_str = u_str*1000/12; 	
 				udk = (int)u_str;		//STR udk value
 			}
+			
+			sprintf(buffer, "In2=%.2f,udk=%d,In1=%.2f,PulsePID=%.2f,PulseSTR=%.2f\n", In2, udk, In1_str, Out_PulsePID,Out_PulseSTR);
+
+			uart_send_dma(buffer);
 //**********************************************//	
-			send_to_c#(enc_cnt, udk)
 			PWM0_Set_Duty(udk);
 			
 //			analogSum = 0;

@@ -1,4 +1,4 @@
---cpu=Cortex-M4.fp
+--cpu=Cortex-M4.fp.sp
 ".\objects\driver.o"
 ".\objects\main.o"
 ".\objects\system_stm32f4xx.o"

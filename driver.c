@@ -2,12 +2,34 @@
 #include "stm32f4xx.h"
 #include "system_timetick.h"
 #include "driver.h"
+#include <string.h>
+#include <stdlib.h>
 
 void init_main(void);
 void PWM0_Set_Freq(uint32_t freq);
 void PWM0_Set_Duty(int16_t d);
 int32_t ENC0_GetPos(void);
 void adc_read(uint16_t *adc_addr);
+void parse_command(char *cmd);
+void uart_send_dma(char *str);
+uint8_t rxbuff[BUFF_SIZE];
+uint8_t txbuff[50];
+
+volatile char rx_debug[BUFF_SIZE];
+volatile uint16_t rx_len = 0;
+volatile int mode = 0;     // 0: none, 1: STR, 2: PID
+volatile double value_rx = 0; // giá tr? nh?n du?c
+
+extern int8_t modeController;
+
+extern double In_SP;
+extern double In_Kp;
+extern double In_Ki;
+extern double In_Kd;
+extern double In_modeSP;
+
+extern double InSTR_SP;
+extern double InSTR_modeSP;
 
 /* Get encoder counter 32 bit */
 int32_t ENC0_GetPos(void)
@@ -81,6 +103,9 @@ void init_main(void)
 	GPIO_InitTypeDef 				GPIO_InitStructure;
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseStructure;
 	TIM_OCInitTypeDef 			TIM_OCInitStructure;
+	USART_InitTypeDef USART_InitStructure;  
+	DMA_InitTypeDef   DMA_InitStructure;
+  NVIC_InitTypeDef  NVIC_InitStructure;	
 	
 	ADC_InitTypeDef       ADC_InitStructure;
   ADC_CommonInitTypeDef ADC_CommonInitStructure;
@@ -91,6 +116,27 @@ void init_main(void)
 	RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM12, ENABLE);
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB, ENABLE);
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOD, ENABLE); 
+	/* Enable UART clock */
+  RCC_APB1PeriphClockCmd(RCC_APB1Periph_UART4, ENABLE);
+	/* Enable DMA1 clock */
+  RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_DMA1, ENABLE);
+	
+	/* Connect UART4 pins to AF2 */  
+  GPIO_PinAFConfig(GPIOA, GPIO_PinSource0, GPIO_AF_UART4);
+  GPIO_PinAFConfig(GPIOA, GPIO_PinSource1, GPIO_AF_UART4);
+
+/* GPIO Configuration for UART4 Tx */
+  GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_0;
+  GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_AF;
+  GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
+  GPIO_InitStructure.GPIO_PuPd  = GPIO_PuPd_UP;
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+  /* GPIO Configuration for USART Rx */
+  GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_1;
+  GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_AF;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
 
 	/* R_PWM pin configuration */
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_14;
@@ -120,6 +166,82 @@ void init_main(void)
 	
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;
 	GPIO_Init(GPIOD, &GPIO_InitStructure);
+	
+	/* GPIO Configuration for UART4 Tx */
+  GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_0;
+  GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_AF;
+  GPIO_InitStructure.GPIO_OType = GPIO_OType_PP;
+  GPIO_InitStructure.GPIO_PuPd  = GPIO_PuPd_UP;
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+  /* GPIO Configuration for USART Rx */
+  GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_1;
+  GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_AF;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+	
+	/* USART Configuration   */
+  USART_InitStructure.USART_BaudRate = 115200;
+  USART_InitStructure.USART_WordLength = USART_WordLength_8b;
+  USART_InitStructure.USART_StopBits = USART_StopBits_1;
+  USART_InitStructure.USART_Parity = USART_Parity_No;
+  USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
+  USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;
+  USART_Init(UART4, &USART_InitStructure);
+	
+	  /* Enable USART */
+  USART_Cmd(UART4, ENABLE);
+	/* Enable UART4 DMA */
+  USART_DMACmd(UART4, USART_DMAReq_Rx, ENABLE); 
+	USART_DMACmd(UART4, USART_DMAReq_Tx, ENABLE);
+
+/* DMA1 Stream2 Channel4 for USART4 Rx configuration */			
+  DMA_InitStructure.DMA_Channel = DMA_Channel_4;  
+  DMA_InitStructure.DMA_PeripheralBaseAddr = (uint32_t)&UART4->DR;
+  DMA_InitStructure.DMA_Memory0BaseAddr = (uint32_t)rxbuff;
+  DMA_InitStructure.DMA_DIR = DMA_DIR_PeripheralToMemory;
+  DMA_InitStructure.DMA_BufferSize = 100;
+  DMA_InitStructure.DMA_PeripheralInc = DMA_PeripheralInc_Disable;
+  DMA_InitStructure.DMA_MemoryInc = DMA_MemoryInc_Enable;
+  DMA_InitStructure.DMA_PeripheralDataSize = DMA_PeripheralDataSize_Byte;
+  DMA_InitStructure.DMA_MemoryDataSize = DMA_MemoryDataSize_Byte;
+  DMA_InitStructure.DMA_Mode = DMA_Mode_Circular;//DMA_Mode_Circular;
+  DMA_InitStructure.DMA_Priority = DMA_Priority_High;
+  DMA_InitStructure.DMA_FIFOMode = DMA_FIFOMode_Disable;         
+  DMA_InitStructure.DMA_FIFOThreshold = DMA_FIFOThreshold_HalfFull;
+  DMA_InitStructure.DMA_MemoryBurst = DMA_MemoryBurst_Single;
+  DMA_InitStructure.DMA_PeripheralBurst = DMA_PeripheralBurst_Single;
+  DMA_Init(DMA1_Stream2, &DMA_InitStructure);
+  DMA_Cmd(DMA1_Stream2, ENABLE);
+	
+		/* DMA1 Stream4 Channel4 for UART4 Tx configuration */			
+  DMA_InitStructure.DMA_Channel = DMA_Channel_4;  
+  DMA_InitStructure.DMA_PeripheralBaseAddr = (uint32_t)&UART4->DR;
+  DMA_InitStructure.DMA_Memory0BaseAddr = (uint32_t)txbuff;
+  DMA_InitStructure.DMA_DIR = DMA_DIR_MemoryToPeripheral;
+  DMA_InitStructure.DMA_BufferSize = 200;
+  DMA_InitStructure.DMA_PeripheralInc = DMA_PeripheralInc_Disable;
+  DMA_InitStructure.DMA_MemoryInc = DMA_MemoryInc_Enable;
+  DMA_InitStructure.DMA_PeripheralDataSize = DMA_PeripheralDataSize_Byte;
+  DMA_InitStructure.DMA_MemoryDataSize = DMA_MemoryDataSize_Byte;
+  DMA_InitStructure.DMA_Mode = DMA_Mode_Normal;
+  DMA_InitStructure.DMA_Priority = DMA_Priority_High;
+  DMA_InitStructure.DMA_FIFOMode = DMA_FIFOMode_Disable;         
+  DMA_InitStructure.DMA_FIFOThreshold = DMA_FIFOThreshold_HalfFull;
+  DMA_InitStructure.DMA_MemoryBurst = DMA_MemoryBurst_Single;
+  DMA_InitStructure.DMA_PeripheralBurst = DMA_PeripheralBurst_Single;
+  DMA_Init(DMA1_Stream4, &DMA_InitStructure);
+  DMA_Cmd(DMA1_Stream4, ENABLE);
+		
+	/* Enable DMA Interrupt to the highest priority */
+  NVIC_InitStructure.NVIC_IRQChannel = UART4_IRQn;
+	NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 1;
+	NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0;
+	NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
+	NVIC_Init(&NVIC_InitStructure);
+
+  /* Transfer complete interrupt mask */
+	USART_ITConfig(UART4, USART_IT_IDLE, ENABLE);
 	
 	/* TIM CH1 configuration */
 	TIM_TimeBaseStructure.TIM_Period = 1000-1;// 2M/1000=2k
@@ -195,6 +317,108 @@ void init_main(void)
   /* Enable ADC3 */
   ADC_Cmd(ADC1, ENABLE);
 
+}
+void uart_send_dma(char *str)
+{
+        uint16_t len = strlen(str);
+
+
+    DMA_Cmd(DMA1_Stream4, DISABLE);
+    while (DMA_GetCmdStatus(DMA1_Stream4) != DISABLE);   // ?? b?t bu?c
+
+    DMA_ClearFlag(DMA1_Stream4, DMA_FLAG_TCIF4);
+
+    memcpy(txbuff, str, len);
+
+    DMA_SetCurrDataCounter(DMA1_Stream4, len);
+
+    DMA_Cmd(DMA1_Stream4, ENABLE);
+}
+
+void UART4_IRQHandler(void)
+{
+    if(USART_GetITStatus(UART4, USART_IT_IDLE) != RESET)
+    {
+        volatile uint32_t tmp;
+
+        tmp = UART4->SR;
+        tmp = UART4->DR;
+
+        uint16_t len = BUFF_SIZE - DMA_GetCurrDataCounter(DMA1_Stream2);
+
+        rx_len = len;
+
+        memcpy((char*)rx_debug, (char*)rxbuff, len);
+        rx_debug[len] = '\0';
+
+        parse_command((char*)rx_debug);
+
+        DMA_Cmd(DMA1_Stream2, DISABLE);
+        DMA_SetCurrDataCounter(DMA1_Stream2, BUFF_SIZE);
+        DMA_Cmd(DMA1_Stream2, ENABLE);
+    }
+}
+
+void parse_command(char *cmd)
+{
+    char *p;
+
+    // ===== MODE =====
+    if(strstr(cmd, "STR|") != NULL)
+    {
+        modeController = 1;
+    }
+
+    if(strstr(cmd, "PID|") != NULL)
+    {
+        modeController = 0;
+    }
+
+    // ===== PID =====
+    if(modeController == 0)
+    {
+        if((p = strstr(cmd, "value")) != NULL)
+        {
+            In_SP = atof(p + 5);
+        }
+
+        if((p = strstr(cmd, "gt_Kp")) != NULL)
+        {
+            In_Kp = atof(p + 5);
+        }
+
+        if((p = strstr(cmd, "gt_Ki")) != NULL)
+        {
+            In_Ki = atof(p + 5);
+        }
+
+        if((p = strstr(cmd, "gt_Kd")) != NULL)
+        {
+            In_Kd = atof(p + 5);
+        }
+				if((p = strstr(cmd, "gt_Kd")) != NULL)
+        {
+            In_Kd = atof(p + 5);
+        }
+				if((p = strstr(cmd, "pid_mode")) != NULL)
+        {
+            In_modeSP = atof(p + 8);
+        }
+    }
+
+    // ===== STR =====
+    if(modeController == 1)
+    {
+        if((p = strstr(cmd, "str_sp")) != NULL)
+        {
+            InSTR_SP = atof(p + 6);
+        }
+
+        if((p = strstr(cmd, "str_mode")) != NULL)
+        {
+            InSTR_modeSP = atof(p + 8);
+        }
+    }
 }
 
 void delay_us(uint16_t period){

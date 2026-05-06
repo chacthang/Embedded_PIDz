@@ -26,6 +26,7 @@ real_T In_Kd;                          /* '<Root>/In_Kd' */
 real_T In_SP;                          /* '<Root>/In1' */
 real_T In_modeSP;                      /* '<Root>/In3' */
 real_T Out1;                           /* '<Root>/Saturation' */
+real_T Out_PulsePID;
 
 /* Block states (auto storage) */
 D_Work_pid pid_DWork;
@@ -50,7 +51,7 @@ void pid_step(void)
   } else {
     pid_DWork.clockTickCounter = pid_DWork.clockTickCounter + 1;
   }
-
+ 
   /* Switch: '<Root>/Switch' incorporates:
    *  Inport: '<Root>/In1'
    *  Inport: '<Root>/In3'
@@ -61,6 +62,7 @@ void pid_step(void)
   } else {
     rtb_PulseGenerator = In_SP;
   }
+	Out_PulsePID = rtb_PulseGenerator;
 
   /* Sum: '<Root>/Add' incorporates:
    *  Inport: '<Root>/In2'

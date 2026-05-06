@@ -1,0 +1,80 @@
+D:\Downloads\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.exe.config
+D:\Downloads\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.exe
+D:\Downloads\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.pdb
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.exe.config
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.exe
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.pdb
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.exe
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.pdb
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\ZedGraph.xml
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\ZedGraph.Web.xml
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\de\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\es\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\fr\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\hu\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\it\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\ja\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\pt\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\ru\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\sk\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\sv\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\tr\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\zh-cn\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\bin\Debug\zh-tw\ZedGraph.resources.dll
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csprojResolveAssemblyReference.cache
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.Form1.resources
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.Properties.Resources.resources
+E:\đồ án\Giao diện pid controller\Giao diện pid controller\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.GenerateResource.Cache
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.exe.config
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.exe
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.pdb
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ZedGraph.xml
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ZedGraph.Web.xml
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\de\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\es\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\fr\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\hu\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\it\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ja\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\pt\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ru\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\sk\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\sv\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\tr\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\zh-cn\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\zh-tw\ZedGraph.resources.dll
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.AssemblyReference.cache
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.SuggestedBindingRedirects.cache
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.Form1.resources
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.Properties.Resources.resources
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.GenerateResource.cache
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.CoreCompileInputs.cache
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.CopyComplete
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.exe
+E:\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.pdb
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.exe.config
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.exe
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\windowGUI.pdb
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ZedGraph.xml
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ZedGraph.Web.xml
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\de\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\es\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\fr\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\hu\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\it\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ja\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\pt\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\ru\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\sk\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\sv\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\tr\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\zh-cn\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\bin\Debug\zh-tw\ZedGraph.resources.dll
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.AssemblyReference.cache
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.Form1.resources
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.Properties.Resources.resources
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.GenerateResource.cache
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID controller.csproj.CoreCompileInputs.cache
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\PID cont.B8563E5F.Up2Date
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.exe
+C:\Users\haida\OneDrive - MB2452990_CT TM & DV ZENHUB_mbvbiotech\Desktop\Đăng ký học thạc sĩ\Document\Semester 2\vi điều khiển và hệ thống nhúng\Project\PROJECTECS\windowGUI\windowGUI\windowGUI\obj\Debug\windowGUI.pdb

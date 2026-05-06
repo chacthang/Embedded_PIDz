@@ -25,6 +25,7 @@ real_T InSTR_modeSP;                   /* '<Root>/In3' */
 real_T OutSTR_SP;                      /* '<Root>/Switch' */
 real_T u_str;                          /* '<Root>/Saturation' */
 real_T Out_Theta[4];                   /* '<S1>/Embedded MATLAB Function' */
+real_T Out_PulseSTR;
 
 /* Block states (auto storage) */
 D_Work_str str_DWork;
@@ -61,6 +62,7 @@ void str_step(void)
   real_T eml_PHI_idx_0;
   real_T eml_PHI_idx_1;
   real_T eml_PHI_idx_2;
+
 
   /* UnitDelay: '<S1>/Unit Delay3' */
   rtb_UnitDelay3 = str_DWork.UnitDelay3_DSTATE;
@@ -156,6 +158,8 @@ void str_step(void)
   } else {
     OutSTR_SP = InSTR_SP;
   }
+	
+  Out_PulseSTR = OutSTR_SP;
 
   /* UnitDelay: '<S2>/Unit Delay6' */
   rtb_UnitDelay6_p = str_DWork.UnitDelay6_DSTATE_g;
